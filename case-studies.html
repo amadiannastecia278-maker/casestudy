@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies | Leslie Jones Coaching</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #F9F5F0;
+            --text-primary: #2C2C2C;
+            --forest-green: #2D4A3E;
+            --accent-gold: #B8860B;
+            --sage-hover: #7A9E8E;
+            --card-surface: #FFFFFF;
+            --card-shadow: rgba(0, 0, 0, 0.07);
+            --cream: #F9F5F0;
+        }
+
+        body {
+            cursor: none;
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', serif; }
+        a { text-decoration: none; transition: all 0.3s ease; }
+
+        /* Custom Cursor */
+        .cursor-dot {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #B8860B;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease;
+        }
+        .cursor-ring {
+            position: fixed;
+            width: 38px;
+            height: 38px;
+            border: 2px solid rgba(122,158,142,0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease, width 0.15s ease, height 0.15s ease, border-color 0.15s ease;
+        }
+        .cursor-ring.hovered {
+            transform: translate(-50%, -50%) scale(1.6);
+            border-color: #B8860B;
+        }
+
+        /* Scroll Progress Bar */
+        #progress-bar {
+            position: fixed;
+            top: 0; left: 0; height: 3px; background: #B8860B; width: 0%; z-index: 9999;
+            transition: width 0.1s linear;
+        }
+
+        /* Nav */
+        nav {
+            position: sticky; top: 0; z-index: 1000;
+            background-color: var(--forest-green);
+            padding: 16px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: box-shadow 0.3s ease;
+        }
+        nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.25); }
+        .nav-logo img { height: 44px; }
+        .nav-logo-fallback { font-family: 'Cormorant Garamond', serif; color: var(--cream); border-bottom: 1px solid var(--accent-gold); font-size: 24px; }
+        .hamburger { display: none; background: none; border: none; color: var(--cream); font-size: 28px; cursor: none; }
+        .nav-links { list-style: none; display: flex; gap: 32px; }
+        .nav-links a { font-family: 'Lato', sans-serif; font-size: 13px; letter-spacing: 1.5px; color: var(--cream); text-transform: uppercase; cursor: none; }
+        .nav-links a:hover { color: var(--sage-hover); }
+
+        /* Hero */
+        @keyframes heroShift {
+            0% { background: linear-gradient(135deg, #2D4A3E 0%, #1A3330 60%, #0F2420 100%); }
+            50% { background: linear-gradient(135deg, #1A3330 0%, #2D4A3E 50%, #243D35 100%); }
+            100% { background: linear-gradient(135deg, #0F2420 0%, #1A3330 40%, #2D4A3E 100%); }
+        }
+        .hero {
+            position: relative;
+            background-color: #0F2420;
+            padding: 120px 40px 130px;
+            text-align: center;
+            width: 100%;
+            display: flex; flex-direction: column; align-items: center;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://lesliejonescoaching.com/wp-content/uploads/2023/02/group-fascilitation-love-and-results.jpg');
+            background-size: cover; background-position: center;
+            opacity: 0.25; z-index: 0;
+        }
+        .hero-gradient {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #2D4A3E 0%, #1A3330 60%, #0F2420 100%);
+            animation: heroShift 12s infinite alternate ease-in-out;
+            opacity: 0.88;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .particles {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden; pointer-events: none; z-index: 2;
+        }
+        .particle { position: absolute; background: rgba(184,134,11,0.5); border-radius: 50%; bottom: 0; opacity: 0; animation: floatUp infinite; }
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { transform: translateY(-200px); opacity: 0.8; }
+            100% { transform: translateY(-400px); opacity: 0; }
+        }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+        .hero h1, .hero p, .hero hr, .hero-image-accent {
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero h1 {
+            font-weight: 400; font-size: 56px; max-width: 900px; line-height: 1.15; margin-bottom: 24px;
+            background: linear-gradient(90deg, #F9F5F0 0%, #B8860B 40%, #7A9E8E 70%, #F9F5F0 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0; transform: translateY(20px);
+            animation: fadeUp 1s ease 0.2s forwards, shimmer 6s linear infinite;
+        }
+        .hero p { font-weight: 300; font-size: 18px; color: var(--sage-hover); margin-bottom: 32px; opacity: 0; transform: translateY(20px); animation: fadeUp 1s ease 0.5s forwards; }
+        
+        .hero hr {
+            width: 80px;
+            height: 2px;
+            background-color: #B8860B;
+            border: none;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.8s forwards;
+        }
+
+        .hero-image-accent {
+            position: absolute;
+            bottom: -30px;
+            right: 6%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-image: url('https://lesliejonescoaching.com/wp-content/uploads/2023/09/cropped-c-LeslieJones__July2023LoveFest2_1691179336880.jpeg');
+            background-size: cover;
+            background-position: top center;
+            border: 4px solid rgba(184,134,11,0.6);
+            box-shadow: 0 16px 60px rgba(0,0,0,0.4);
+            opacity: 0;
+            animation: fadeIn 1.2s ease 1s forwards;
+        }
+
+        /* Intro */
+        .intro-section { padding: 80px 30px; text-align: center; display: flex; justify-content: center; }
+        .intro-box { max-width: 760px; border: 1px solid rgba(184,134,11,0.25); padding: 40px 48px; background-color: var(--card-surface); box-shadow: 0 2px 16px rgba(0,0,0,0.04); opacity: 0; transform: translateY(20px); transition: all 1s ease; }
+        .intro-box.visible { opacity: 1; transform: translateY(0); }
+        .intro-box p { font-size: 17px; font-weight: 300; line-height: 1.9; color: var(--text-primary); }
+
+        /* Leslie Photo Section */
+        .leslie-intro {
+            background: #FFFFFF;
+            padding: 80px 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .leslie-intro.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .leslie-intro-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        .leslie-photo {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 4px solid #B8860B;
+            box-shadow: 0 8px 40px rgba(45,74,62,0.2);
+            flex-shrink: 0;
+        }
+        .leslie-intro-text {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .leslie-title {
+            font-size: 15px;
+            color: #7A9E8E;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        .leslie-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 22px;
+            line-height: 1.6;
+            color: #2D4A3E;
+            border-left: 3px solid #B8860B;
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+        .leslie-btn {
+            align-self: flex-start;
+            margin-top: 8px;
+        }
+
+        /* Case Studies */
+        .case { width: 100%; opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s ease; }
+        .case.visible { opacity: 1; transform: translateY(0); }
+        .case-inner { max-width: 860px; margin: 0 auto; padding: 100px 40px; }
+        .case-1, .case-3 { background-color: var(--card-surface); }
+        .case-2 { background-color: var(--bg-color); }
+
+        .child-anim { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .case.visible .child-anim { opacity: 1; transform: translateY(0); }
+        
+        .case.visible .delay-label { transition-delay: 0s; }
+        .case.visible .delay-h2 { transition-delay: 0.12s; }
+        .case.visible .delay-line { transition-delay: 0.22s; }
+        .case.visible .delay-p1 { transition-delay: 0.32s; }
+        .case.visible .delay-p2 { transition-delay: 0.38s; }
+        .case.visible .delay-p3 { transition-delay: 0.44s; }
+        .case.visible .delay-attr { transition-delay: 0.65s; }
+        .case.visible .delay-btn { transition-delay: 0.78s; }
+
+        .label-tag { display: block; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent-gold); font-weight: 700; margin-bottom: 18px; }
+        .case h2 { font-weight: 600; font-size: 40px; color: var(--forest-green); margin-bottom: 12px; line-height: 1.2; }
+        .accent-line { width: 0; height: 3px; background-color: var(--accent-gold); margin-bottom: 32px; transition: width 0.6s ease; }
+        .accent-line.line-drawn { width: 60px; }
+        .case p.body-text { font-weight: 400; font-size: 17px; margin-bottom: 22px; }
+        
+        .pull-quote {
+            font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.5;
+            color: var(--forest-green); background-color: var(--bg-color); border-left: 5px solid var(--accent-gold);
+            padding: 24px 32px; margin: 40px 0 20px; border-radius: 0 4px 4px 0;
+            clip-path: inset(0 100% 0 0); opacity: 0;
+            transition: opacity 0.8s ease, clip-path 0.8s ease;
+            transition-delay: 0.5s;
+        }
+        .case.visible .pull-quote { clip-path: inset(0 0% 0 0); opacity: 1; }
+        
+        .attribution { font-size: 14px; color: var(--sage-hover); font-weight: 400; margin-bottom: 36px; }
+        .attribution-flex { display: flex; align-items: center; gap: 16px; margin-bottom: 36px; margin-top: 32px; }
+        .attribution-img { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--accent-gold); object-fit: cover; }
+        
+        .btn, .btn-gold, .btn-outline {
+            display: inline-block; padding: 15px 34px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; border-radius: 2px;
+            cursor: none; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .btn { background-color: var(--forest-green); color: var(--card-surface); border: 2px solid var(--forest-green); box-shadow: 0 4px 16px rgba(45,74,62,0.25); }
+        .btn:hover { background-color: var(--sage-hover); border-color: var(--sage-hover); box-shadow: 0 6px 24px rgba(45,74,62,0.35); }
+
+        /* Bonus Testimonials */
+        .bonus-section { background-color: var(--bg-color); padding: 100px 40px; }
+        .bonus-section h2 { font-weight: 400; font-size: 36px; color: var(--forest-green); text-align: center; margin-bottom: 48px; }
+        .bonus-heading {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .bonus-heading.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .bonus-heading h2 {
+            margin-bottom: 0;
+        }
+        .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1000px; margin: 0 auto; perspective: 1200px; }
+        .testimonial-card { 
+            background-color: var(--card-surface); padding: 44px 40px; box-shadow: var(--card-shadow); 
+            border-radius: 4px; border-top: 4px solid var(--accent-gold); 
+            opacity: 0; transform: perspective(800px) translateY(30px); 
+            transition: opacity 1s ease, transform 1s ease;
+            will-change: transform;
+        }
+        .testimonial-card.visible { opacity: 1; transform: perspective(800px) translateY(0) rotateX(0) rotateY(0); }
+        
+        .quote-icon { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 80px; color: rgba(184,134,11,0.15); line-height: 0.6; display: block; margin-bottom: 8px; }
+        .test-tag { font-size: 11px; text-transform: uppercase; color: var(--accent-gold); letter-spacing: 2px; font-weight: 700; margin-bottom: 14px; }
+        .test-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: var(--forest-green); line-height: 1.55; margin-bottom: 24px; }
+        .test-author { display: flex; align-items: center; gap: 16px; }
+        .test-author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+        .test-author-info .name { font-weight: 700; font-size: 15px; color: var(--text-primary); }
+        .test-author-info .role { font-size: 14px; color: var(--sage-hover); }
+
+        /* Final CTA */
+        .final-cta { position: relative; background-color: var(--forest-green); padding: 120px 40px; text-align: center; z-index: 1; }
+        .final-cta::before { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background-image: url('https://lesliejonescoaching.com/wp-content/uploads/2023/02/group-fascilitation-love-and-results.jpg'); background-size:cover; background-position:center; opacity:0.1; z-index:-1; }
+        .cta-content h2, .cta-content p, .cta-content .btn-gold, .cta-content .btn-outline { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .cta-content.visible h2 { opacity: 1; transform: translateY(0); transition-delay: 0s; }
+        .cta-content.visible p { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+        .cta-content.visible .btn-gold { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+        .cta-content.visible .btn-outline { opacity: 1; transform: translateY(0); transition-delay: 0.55s; }
+
+        .final-cta h2 { font-weight: 400; font-size: 44px; color: var(--cream); margin-bottom: 16px; }
+        .final-cta p { font-size: 18px; color: var(--sage-hover); margin-bottom: 40px; }
+        .cta-buttons { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+        .btn-gold { padding: 17px 36px; background-color: var(--accent-gold); color: var(--card-surface); border: 2px solid var(--accent-gold); box-shadow: 0 4px 16px rgba(184,134,11,0.3); }
+        .btn-gold:hover { background-color: transparent; color: var(--accent-gold); box-shadow: none; }
+        .btn-outline { padding: 17px 36px; background-color: transparent; color: var(--card-surface); border: 2px solid var(--card-surface); box-shadow: none; }
+        .btn-outline:hover { background-color: var(--card-surface); color: var(--forest-green); }
+
+        /* Footer */
+        footer { background-color: #2C2C2C; padding: 56px 40px 32px; }
+        .footer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; max-width: 1200px; margin: 0 auto; align-items: center; }
+        .footer-logo img { height: 36px; filter: brightness(0) invert(1); }
+        .footer-contact { text-align: center; font-weight: 300; font-size: 14px; color: var(--cream); line-height: 2; }
+        .footer-social { display: flex; justify-content: flex-end; gap: 16px; }
+        .social-icon { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(249,245,240,0.4); transition: all 0.3s ease; cursor: none; box-shadow: 0 0 0 0 rgba(184,134,11,0.4); }
+        .social-icon:hover { border-color: var(--accent-gold); transform: scale(1.1); box-shadow: 0 0 16px 4px rgba(184,134,11,0.35); }
+        .social-icon svg { width: 16px; height: 16px; fill: var(--cream); }
+        .footer-bottom { margin-top: 44px; border-top: 1px solid rgba(249,245,240,0.1); padding-top: 24px; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--sage-hover); }
+
+        /* Tablet Responsive */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .hero-image-accent {
+                width: 130px;
+                height: 130px;
+                right: 2%;
+                bottom: -20px;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: block; cursor: none; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--forest-green); padding: 20px 40px; gap: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+            .nav-links.open { display: flex; }
+            .hero h1 { font-size: 36px; }
+            .hero-image-accent { width: 100px; height: 100px; right: 4%; bottom: -20px; }
+            .intro-box { padding: 28px 24px; }
+            
+            .leslie-intro-inner { flex-direction: column; text-align: center; gap: 32px; }
+            .leslie-photo { width: 160px; height: 160px; }
+            .leslie-quote { font-size: 18px; border-left: none; padding-left: 0; border-top: 3px solid #B8860B; padding-top: 16px; }
+            .leslie-btn { align-self: center; }
+            
+            .case-inner { padding: 64px 22px; }
+            .pull-quote { font-size: 23px; padding: 20px 24px; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; }
+            .cta-buttons .btn-gold, .cta-buttons .btn-outline { width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+            .footer-social { justify-content: center; }
+        }
+
+        /* Pointer Media Query (Root Level) */
+        @media (pointer: coarse) {
+            body { cursor: auto; }
+            .cursor-dot, .cursor-ring { display: none; }
+            a, button, .social-icon, .btn, .btn-gold, .btn-outline, .hamburger { cursor: pointer; }
+        }
+    </style>
+</head>
+<body>
+    <div id="progress-bar"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <nav id="navbar">
+        <a href="#" class="nav-logo">
+            <img src="https://lesliejonescoaching.com/wp-content/uploads/2025/12/cropped-logoLJ.png" alt="Leslie Jones Coaching" onerror="this.outerHTML='<span class=\'nav-logo-fallback\'>Leslie Jones Coaching</span>'">
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#">HOME</a></li>
+            <li><a href="#">MY STORY</a></li>
+            <li><a href="#">HOW I HELP</a></li>
+            <li><a href="#">LATEST ARTICLES</a></li>
+            <li><a href="https://calendly.com/lesliejones-coaching/discovery" target="_blank" rel="noopener">LET'S TALK</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="hero">
+        <div class="hero-gradient"></div>
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-image-accent"></div>
+        <h1>Real Leaders. Real Transformation. Real Proof.</h1>
+        <p>Thirty years of coaching. Three transformations told in full.</p>
+        <hr>
+    </header>
+
+    <section class="intro-section">
+        <div class="intro-box">
+            <p>These are not marketing summaries. They are real accounts, drawn from real people who trusted Leslie with their most honest struggles and came out the other side different. Each story is shared with permission and reflects an actual coaching or facilitation engagement.</p>
+        </div>
+    </section>
+
+    <!-- Leslie Jones Intro Section -->
+    <section class="leslie-intro">
+        <div class="leslie-intro-inner">
+            <img 
+            src="https://lesliejonescoaching.com/wp-content/uploads/2023/01/Leslie-Jones-executive-coach.jpg" 
+            alt="Leslie Jones, Executive Coach" 
+            class="leslie-photo"
+            >
+            <div class="leslie-intro-text">
+            <span class="label-tag">Your Guide</span>
+            <h2>Leslie Jones</h2>
+            <p class="leslie-title">Master Executive Coach &amp; Founder | 30+ Years</p>
+            <p class="leslie-quote">&ldquo;I intuitively know how to lean in and create those transformational moments that elude coaches who don&rsquo;t fully understand what makes them possible.&rdquo;</p>
+            <a href="#" class="btn leslie-btn">Read My Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study 1 -->
+    <section class="case case-1">
+        <div class="case-inner">
+            <span class="label-tag child-anim delay-label">PEER GROUP FACILITATION | 18 MONTHS</span>
+            <h2 class="child-anim delay-h2">Nothing Compares. Not YPO. Not Vistage. Not Anything.</h2>
+            <div class="accent-line child-anim delay-line"></div>
+            
+            <p class="body-text child-anim delay-p1">He had done the peer group circuit. Twelve years in a YPO forum. A stint in Vistage. He knew what executive peer groups looked like. He knew the formats, the structures, the limitations. When he joined the CTFL Men's Group facilitated by Leslie Jones, he was not expecting to be surprised. He was surprised.</p>
+            <p class="body-text child-anim delay-p2">Over 18 months, Leslie took a group of high-performing leaders and created something they had not experienced before: meetings that were never stale, never predictable, never ordinary. Month after month, each member came away with insights that changed how they led, how they listened, and who they were becoming. The group developed an unprecedented level of connection, introspection, and collective wisdom.</p>
+            <p class="body-text child-anim delay-p3">The leader who wrote this testimonial had spent decades in the best executive peer environments money could access. His conclusion after 18 months with Leslie was unambiguous.</p>
+            
+            <div class="pull-quote">
+                "I spent a dozen years in a YPO forum. Another stint in Vistage. Nothing compares to our CTFL group. Thank you Leslie for being the best coach and moderator I have experienced."
+            </div>
+            
+            <div class="attribution child-anim delay-attr">
+                Senior Executive Leader | CTFL Men's Group Member | Denver, Colorado
+            </div>
+            
+            <a href="https://calendly.com/lesliejones-coaching/discovery" target="_blank" rel="noopener" class="btn child-anim delay-btn">Join a Peer Group</a>
+        </div>
+    </section>
+
+    <!-- Case Study 2 -->
+    <section class="case case-2">
+        <div class="case-inner">
+            <span class="label-tag child-anim delay-label">PEER GROUP FACILITATION | 2 YEARS</span>
+            <h2 class="child-anim delay-h2">A Breakthrough That Stayed. Long After the Group Ended.</h2>
+            <div class="accent-line child-anim delay-line"></div>
+            
+            <p class="body-text child-anim delay-p1">He was a director-level leader and small business owner in his thirties, raising two young children, trying to show up fully at work and at home and feeling like he was failing at both. He joined Leslie's 30-something's Spiral Group not entirely sure what to expect from a peer facilitation experience. What he found was something he had never had before: a space that felt both expansive and deeply safe.</p>
+            <p class="body-text child-anim delay-p2">For two years, alongside a small group of other directors and founders, he went deep. Leslie read the room with what he described as remarkable intuition, guiding the group to places it needed to go rather than places it expected to arrive. One session produced a moment he would carry with him permanently, when Leslie named something true about him that he had never been able to name for himself.</p>
+            <p class="body-text child-anim delay-p3">He grew his confidence and self-acceptance during one of the most demanding seasons of his life. The shift made him a more grounded and effective leader, and a more present father and husband. The breakthrough did not fade when the group ended. It stayed.</p>
+            
+            <div class="pull-quote">
+                "I'll never forget the breakthrough I had when she validated my struggles. That shift alone has made me a more grounded and effective leader."
+            </div>
+            
+            <div class="attribution child-anim delay-attr">
+                Director-Level Leader and Small Business Owner | 30-Something's Spiral Group
+            </div>
+            
+            <a href="https://calendly.com/lesliejones-coaching/discovery" target="_blank" rel="noopener" class="btn child-anim delay-btn">Join a Peer Group</a>
+        </div>
+    </section>
+
+    <!-- Case Study 3 -->
+    <section class="case case-3">
+        <div class="case-inner">
+            <span class="label-tag child-anim delay-label">ONE-ON-ONE COACHING</span>
+            <h2 class="child-anim delay-h2">The Benefits Were Indispensable. He Uses That Word Without Hesitation.</h2>
+            <div class="accent-line child-anim delay-line"></div>
+            
+            <p class="body-text child-anim delay-p1">Patrick Smith had seen leadership coaching from multiple sides. As Managing Director and Chief Investment Officer at Cook Street Consulting, he understood what performance looked like and what coaching often failed to deliver. He was not a soft sell. When he engaged with Leslie, he came in with an open heart and a willingness to trust the process. What he received in return changed more than his professional performance.</p>
+            <p class="body-text child-anim delay-p2">The coaching touched every domain of his life simultaneously. His personal growth, his family relationships, his organization, and his broader community all shifted. This was not a career coaching engagement with accidental personal benefits. It was a whole-life transformation that happened to make him a more effective leader as one of its outcomes.</p>
+            <p class="body-text child-anim delay-p3">He endorses Leslie not as a coach but as a leader and group facilitator, which signals the breadth of what he experienced. His word for what she delivers is indispensable. Not useful. Not valuable. Indispensable.</p>
+            
+            <div class="pull-quote">
+                "If you're willing to trust in the process and maintain an open heart, the benefits for you, your family, your organization and our broader community are indispensable."
+            </div>
+            
+            <div class="attribution-flex child-anim delay-attr">
+                <img src="https://lesliejonescoaching.com/wp-content/uploads/2023/09/patrick-150x150.jpeg" alt="Patrick Smith" class="attribution-img">
+                <div class="attribution" style="margin-bottom: 0;">
+                    Patrick Smith | Managing Director and Chief Investment Officer | Cook Street Consulting
+                </div>
+            </div>
+            
+            <a href="https://calendly.com/lesliejones-coaching/discovery" target="_blank" rel="noopener" class="btn child-anim delay-btn">Book a Consultation</a>
+        </div>
+    </section>
+
+    <!-- Bonus Testimonials -->
+    <section class="bonus-section">
+        <div class="bonus-heading">
+            <h2>More Voices</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <span class="quote-icon">"</span>
+                <div class="test-tag">Team Group Facilitation</div>
+                <div class="test-quote">"A lot of people made mention throughout the day Friday and today how impactful the time was."</div>
+                <div class="test-author">
+                    <img src="https://lesliejonescoaching.com/wp-content/uploads/2025/04/kindhome-jonathan-keller-150x150.png" alt="Jonathan Keller">
+                    <div class="test-author-info">
+                        <div class="name">Jonathan Keller</div>
+                        <div class="role">Operations Team Support</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card" style="transition-delay: 0.15s;">
+                <span class="quote-icon">"</span>
+                <div class="test-tag">Team Group Facilitation</div>
+                <div class="test-quote">"I learned more about my coworkers, both personally and professionally, than I have before. I respect the different departments and the work they do much, much more."</div>
+                <div class="test-author">
+                    <img src="https://lesliejonescoaching.com/wp-content/uploads/2023/09/carloiine-150x150.jpeg" alt="Caroline Dunn">
+                    <div class="test-author-info">
+                        <div class="name">Caroline Dunn</div>
+                        <div class="role">VP of Operations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="cta-content">
+            <h2>Ready to Experience This?</h2>
+            <p>Every transformation on this page started with a single conversation.</p>
+            <div class="cta-buttons">
+                <a href="https://calendly.com/lesliejones-coaching/discovery" target="_blank" rel="noopener" class="btn-gold">Book a Discovery Call</a>
+                <a href="https://calendly.com/lesliejones-coaching/discovery" target="_blank" rel="noopener" class="btn-outline">Join a Peer Group</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <a href="#" class="footer-logo">
+                <img src="https://lesliejonescoaching.com/wp-content/uploads/2025/12/cropped-logoLJ.png" alt="Leslie Jones Coaching">
+            </a>
+            <div class="footer-contact">
+                303-530-0564<br>
+                leslie@lesliejonescoaching.com<br>
+                Denver, Colorado
+            </div>
+            <div class="footer-social">
+                <a href="https://www.linkedin.com/in/lesliejonescoaching" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=100081517603403" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Leslie Jones Coaching 2026. Love and Results.
+        </div>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const scroll = window.scrollY;
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (scroll / height) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // Custom Cursor
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        
+        window.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            cursorRing.style.left = e.clientX + 'px';
+            cursorRing.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, .btn, .btn-gold, .btn-outline, .hamburger').forEach(el => {
+            el.addEventListener('mouseenter', () => cursorRing.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovered'));
+        });
+
+        // Hero Particles
+        const particlesContainer = document.getElementById('particles');
+        for(let i=0; i<14; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 4 + 3; 
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = (Math.random() * 90 + 5) + '%';
+            p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+            p.style.animationDelay = (Math.random() * 8) + 's';
+            particlesContainer.appendChild(p);
+        }
+
+        // Hero Parallax
+        const heroBg = document.getElementById('hero-bg');
+        window.addEventListener('scroll', () => {
+            heroBg.style.backgroundPositionY = (window.scrollY * 0.4) + 'px';
+        });
+
+        // Nav Scroll and Hamburger
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.onclick = () => {
+            navLinks.classList.toggle('open');
+        };
+
+        // Button Magnetic Effect
+        document.querySelectorAll('.btn, .btn-gold, .btn-outline').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x / 4}px, ${y / 4}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Testimonial Card 3D Tilt
+        document.querySelectorAll('.testimonial-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                const rY = (x / rect.width) * 12;
+                const rX = -(y / rect.height) * 12;
+                card.style.transform = `perspective(800px) rotateX(${rX}deg) rotateY(${rY}deg) translateY(0)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0)';
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.12
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Draw accent line
+                    const line = entry.target.querySelector('.accent-line');
+                    if(line) {
+                        line.classList.add('line-drawn');
+                    }
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.case, .intro-box, .leslie-intro, .bonus-heading, .testimonial-card, .cta-content').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
